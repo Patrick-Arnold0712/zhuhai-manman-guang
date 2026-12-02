@@ -1,0 +1,31 @@
+/* One measured viewport and one content scroller per sheet, including older WebViews. */
+html,body{min-width:0;max-width:100%;width:100%;margin:0;overflow-x:hidden;overflow-x:clip}
+body.trip-native{width:var(--trip-view-width,100%);max-width:100%}
+.app-shell{width:100%;min-width:0;max-width:760px;min-height:var(--trip-view-height,100vh);overflow-wrap:anywhere}
+main,.home-now,.home-now-body,.home-topbar,.home-position-bar,.home-day-list,.daily-extras,.draft-toolbar{min-width:0;max-width:100%;box-sizing:border-box}
+input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
+.sheet .custom-budget{display:block!important;width:100%;min-width:0;max-width:100%;margin:16px 0;font-size:16px;line-height:1.6}
+.sheet .custom-budget input{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:8px 0 0;font-size:16px;min-height:48px}
+html.trip-sheet-open,body.trip-sheet-open{overflow-y:hidden!important}
+.sheet.sheet-managed:not([open]){display:none!important}
+.sheet.sheet-managed[open]{display:flex;flex-direction:column;min-width:0;overflow:hidden!important;max-height:var(--trip-view-height,100vh)}
+.sheet-managed>.sheet-header,.sheet-managed>.sheet-footer{position:relative!important;top:auto!important;bottom:auto!important;flex:0 0 auto;min-width:0;max-width:100%;z-index:2}
+.sheet-managed>.sheet-scroll{display:block;flex:1 1 auto;min-height:0;min-width:0;width:100%;max-width:100%;overflow-y:auto!important;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:24px;scroll-padding-bottom:24px}
+.sheet-scroll>*{min-width:0;max-width:100%;box-sizing:border-box}
+.sheet-managed .row-tools{flex-wrap:wrap;min-width:0}
+.sheet-managed input,.sheet-managed select,.sheet-managed textarea{font-size:16px;max-width:100%;min-width:0}
+.taste-dialog>.taste-actions{display:grid!important;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 14px 12px!important}
+.taste-dialog>.taste-actions button{width:100%;margin:0;min-height:42px;white-space:normal;line-height:1.4;font-size:14px;padding:8px}
+.taste-dialog>.taste-actions .taste-submit{min-height:46px}
+.taste-actions .taste-secondary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;min-width:0}
+.taste-dialog>.taste-actions .taste-secondary button{font-size:13px}
+@media(max-width:600px){
+ .sheet.sheet-managed[open]{position:fixed!important;inset:0 auto auto 0!important;margin:0!important;width:var(--trip-view-width,100%)!important;max-width:100%!important;height:var(--trip-view-height,100vh)!important;max-height:var(--trip-view-height,100vh)!important;border:0;border-radius:0!important;padding:0}
+ .sheet-managed>.sheet-header{padding:10px 12px;min-height:58px}
+ .sheet-managed>.sheet-footer{padding-bottom:12px!important}
+ .sheet-managed .detail-content{padding:14px 14px 24px}
+ .sheet-managed .taste-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sheet-managed .taste-chips button{min-height:44px;white-space:normal;font-size:14px;padding:9px 7px}
+ .focused-home .main-nav,.compact-home .main-nav{width:calc(var(--trip-view-width,100vw) - 20px);max-width:410px}
+ body.trip-keyboard-open .main-nav{display:none}
+}

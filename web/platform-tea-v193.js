@@ -1,0 +1,7 @@
+(function(root){'use strict';
+ const rows=[
+ ['B0KKNA6078','H5FHKp83r6ozaegq','1673588938','晚山红雾'],['B0L6KCQTCZ','k5eRJfSq3VHXHp7t','1526514355','标准美式'],['B0FFJ05184','l7PaCaoA7pw6t7lL','1047724070','现萃奶茶单人餐4选1'],['B0LDCUUG78','l73T1xT66Rt8br5o','1401302907','手打柠檬茶单人餐'],['B0H14HTFRD','G6T1AmVLNyFcPMlM'],['B0L3NCDG1Q','F7UdLmGZMJrDIQhx','1421022972','2次卡：藏青盐蔓越莓绿大杯，小程序核销'],['B0K3YDDCKY','l8iowgJ8FRYhHA7R','874267163','招牌黑糖珍珠奶茶'],['B0JD2RMM3D','G4yI4AilWW2Y94nQ','1658352909','葡萄冰美式'],['B0J24R2M0Y','l6lix8LMX9NKgtKG'],['B0GRHHUVYT','H76kbmi4vdnBF8rL','867458187','招牌牛油果甘露1份，公开页参考18.8元'],['B0HKZAQW3N','H1AGJFuzLEvaJMca','741219709','正山小种1—3人118元，非奶茶单杯'],['B0MALZ6QQN','jDc7qFfo2dwv2G87','1073631303','高山纯茶2选1'],['B0JKC5NMGO','k8Dj5KqAmcYXA7iY','1644241002','推荐榜6选1'],['B0L3U9I1R9','H4oz1TBMdvHokH4H','860606183','双杯快乐柠檬茶标准杯'],['B0K1NRJ5XX','G4gdDvT3jVrxKgfK','1657581408','预售芒芒生打椰拿铁，日期以券为准']
+ ];
+ const update=p=>{const r=rows.find(x=>x[0]===p.amapId);if(!r)return;p.platformLinks||={};p.platformLinks.dianping={url:'https://www.dianping.com/shop/'+r[1],kind:'store',checkedOn:'2026-11-30',note:'已在大众点评唐家搜索结果看到对应分店入口；地址、菜单和券适用规则以门店页为准。'};if(r[2]&&!p.publicOffers?.some(o=>o.url?.endsWith(r[2]))){p.publicOffers||=[];p.publicOffers.push({url:'https://t.dianping.com/deal/'+r[2],title:r[3],source:'大众点评对应门店搜索结果',checkedOn:'2026-11-30',priceScope:'public_snapshot',terms:'入口已见；库存、现价、规格、核销渠道和本店适用性以购买页为准，不能把次数卡当作当天双杯。'});}};
+ for(const p of PLACES)update(p);root.PlannerTeaLinks193={rows,apply:update};
+})(globalThis);

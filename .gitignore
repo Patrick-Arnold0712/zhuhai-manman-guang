@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+server/secrets/
+*.jks
+*.keystore
+*.apk
+android/assets/trip.vault
+android/assets/vault.json

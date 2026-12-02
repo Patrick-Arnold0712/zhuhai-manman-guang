@@ -1,0 +1,39 @@
+﻿珠海慢慢逛 1.8.5 · 源码包
+导出日期：2026年12月2日
+
+web/：与刚交付的1.8.5 APK中资料包一致的HTML、CSS、JavaScript、全部随包图片。
+android/：AndroidManifest.xml、完整Java原生源码和图标资源。包含定位、内置地图、通知记账、登录保存、配置导入以及本次TripWebView适配代码。
+server/：地图、路线、天气及双人共享服务端接入准备代码。尚未部署到公网，不代表已经开通两机同步。
+tools/：不需要真实账号即可启动的电脑网页预览、原构建脚本参考及相关测试。
+SOURCE-CODE.txt：可直接上传给Gemini或复制阅读的网页／安卓文字源码；图片在web/images目录，不往TXT内塞Base64。
+SOURCE-MANIFEST.json：源码文件数量、版本和校验信息。
+
+先看网页
+1. 将ZIP完整解压，保留目录结构。
+2. 安装Node.js 24，在解压目录运行：node tools/start-web.mjs
+3. 电脑浏览器打开 http://127.0.0.1:8771/preview.html
+4. 不配置密钥也能查看行程、图片、口味、预算、备选和记账界面。实时地图、天气与路线需要自己的高德配置。
+5. 可选的环境变量为AMAP_WEBSERVICE_KEY、AMAP_JS_KEY、AMAP_SECURITY_JS_CODE；本包没有这些值。它们只传给本机预览进程，不显示到日志。请仅在自己的电脑本地运行。
+
+安卓构建说明
+本项目使用Java原生WebView壳，非Gradle项目。原构建流程在tools/build-reference中，供开发者按自己的SDK路径调整。
+需要JDK、Python 3、Node.js 24，以及Android 35平台和Android Build Tools（aapt、D8、zipalign、apksigner）。
+网页目录先制成ZIP，再按VaultArchive.java定义的MMV2分块AES-GCM格式封装。vault.json存两个账号的加密封装记录，随后用aapt打资源、javac编译、D8生成dex、zipalign对齐、apksigner签名。
+原始seal脚本依赖本机私人账号与密钥文件，这些不在源码包中；请自行生成测试账号和数据密钥，不能不配置就直接跑原seal脚本。
+安卓assets目录为空是有意的：trip.vault和包含账号加密记录的vault.json都由上述步骤生成。
+签名私钥没有打包。其他电脑使用自己的签名只能安装为独立测试版或卸载后安装，不能据此覆盖原签名安装包。请先备份，不能直接卸载含有个人记录的原版。
+原构建脚本参考中的签名密码改为环境变量MM_KEYSTORE_PASSWORD，不包含实际口令。
+
+本次改动
+planner-viewport-v185.js、planner-scroll-v185.css、TripWebView.java：按实际可用窗口调整尺寸、弹窗独立滚动、底部操作保持可见、预算输入防撑宽。
+planner-taste.js、planner-domain.js：按两人预算过滤，超价或完全无价格依据的地点不混入有限预算，地图人均换算明确为估算。
+platform-changji-v201.js：昌记唐家店真实点评店页、代金券和分渠道价格记录。
+
+当前验证与限制
+已完成360／393／600宽及330高度键盘模拟窗口检查，APK签名、两个原账号解锁、32MB堆内存解包和相关逻辑检查。
+未在你们的实体安卓／鸿蒙手机上安装验证。
+昌记美团截图中的111元和188元套餐尚未取得已确认购买URL；点评同名套餐网页所见132元和216元分开保留，不标成同一平台的实时报价。
+不是每家门店在每个平台都有已确认直达页。实际店铺、套餐适用、营业状态和结账价格以对应平台当前页面为准。
+
+本包排除了个人密码、两位用户手机号、地图密钥、加密配置码、DPAPI文件、签名私钥、已保存定位／记账数据、APK及已编译二进制。
+公开商家联系电话、地址、商家资料图片及其来源标注属于原旅行内容；这是你们自用的源码交接包，未作为公开开源发布或授予第三方图片的再分发许可。

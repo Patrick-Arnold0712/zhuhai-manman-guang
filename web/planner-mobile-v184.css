@@ -1,0 +1,35 @@
+/* Narrow screens must reflow controls rather than push their labels off screen. */
+html{ -webkit-text-size-adjust:100%;text-size-adjust:100% }
+.sheet,.sheet *{box-sizing:border-box}
+.sheet .option-primary>div,.sheet .option-row,.sheet .restaurant-transport,.sheet .card-platform-links,.sheet .offer-box{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.sheet .option-primary h3,.sheet .option-description,.sheet .option-price,.sheet .restaurant-transport b,.sheet .restaurant-transport p,.sheet .restaurant-transport small{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.sheet .option-description{display:block;-webkit-line-clamp:unset}
+.location-other-panel{padding:14px;background:#f1f6ec;border:1px solid #d5e0d1;border-radius:13px;margin:10px 0}
+.location-other-panel[hidden]{display:none}
+.location-other-panel label{display:block;font-weight:600}
+.location-other-panel select,.location-other-panel button{display:block;max-width:100%;width:100%;min-height:46px;margin-top:9px}
+.sheet .option-actions button,.sheet .transport-card-actions button,.sheet-footer button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+@media(max-width:600px){
+ .sheet{width:100%!important;max-width:100vw!important;margin:0;left:0;right:0;border-radius:18px 18px 0 0;overflow-x:hidden}
+ .sheet-header{padding:12px;gap:12px;min-width:0}
+ .sheet-header h2{min-width:0;overflow-wrap:anywhere}
+ .sheet-header button{flex:0 0 auto}
+ .sheet .options-list,.sheet #optionRows,.sheet #optionFilters,.sheet .detail-content,.sheet .budget-content{min-width:0;max-width:100%}
+ .sheet .option-primary{grid-template-columns:68px minmax(0,1fr);gap:11px}
+ .sheet .option-primary.no-image{grid-template-columns:minmax(0,1fr)}
+ .sheet .thumb,.sheet .thumb-placeholder{width:68px;height:74px}
+ .sheet .option-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:9px}
+ .sheet .option-actions button{width:100%;min-height:46px;margin:0;font-size:15px;padding:10px}
+ .sheet .option-actions label{grid-column:1/-1;justify-self:start;margin:0;padding:9px 13px;min-height:44px;background:#edf3e9;border:1px solid #d5e0d1;border-radius:11px;color:#234b34;font-size:15px;gap:10px}
+ .sheet .option-actions label input{flex:0 0 22px;width:22px;height:22px;margin:0}
+ .sheet .transport-card-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px}
+ .sheet .transport-card-actions button{width:100%;margin:0;min-height:46px;font-size:14px;padding:10px 7px}
+ .sheet .sheet-footer{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:10px 12px max(12px,env(safe-area-inset-bottom));width:100%;max-width:100%;left:0;right:0}
+ .sheet .sheet-footer>span{white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.5}
+ .sheet .sheet-footer button{width:100%;min-height:46px;margin:0;font-size:15px}
+ .sheet .restaurant-transport{padding:12px}
+ .sheet .restaurant-transport p{font-size:15px;line-height:1.65}
+ .sheet .restaurant-transport small{display:block;font-size:12px;line-height:1.7}
+ .sheet .platform-actions,.sheet .purchase-actions{display:flex;flex-wrap:wrap;gap:7px;min-width:0}
+ .sheet .platform-actions a,.sheet .purchase-actions a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}

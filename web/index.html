@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#ffffff">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'self'">
+ <title>我们的珠海行程</title>
+ <link rel="stylesheet" href="planner.css">
+ <link rel="stylesheet" href="planner-refined.css">
+ <link rel="stylesheet" href="planner-home.css">
+ <link rel="stylesheet" href="planner-platforms.css"><link rel="stylesheet" href="planner-finance.css">
+ <link rel="stylesheet" href="planner-business-v200.css"><link rel="stylesheet" href="planner-viewed.css"><link rel="stylesheet" href="planner-extras-v192.css">
+ <link rel="stylesheet" href="planner-mobile-v184.css">
+<link rel="stylesheet" href="planner-scroll-v185.css">
+</head>
+<body>
+<div class="app-shell">
+ <div class="preview-note">本机预览 · 按账号显示本人和对方，跨手机同步待接入</div>
+ <header class="app-header"><div><p class="trip-eyebrow">12.03—12.05 · 两个人的小旅行 💚</p><h1>珠海慢慢逛</h1></div><button id="identityButton" class="quiet">我们的选择</button></header>
+ <main>
+  <section id="itineraryView">
+   <nav class="day-tabs" aria-label="选择日期"><button data-day="3" aria-pressed="true">12.3 <span>周四</span></button><button data-day="4" aria-pressed="false">12.4 <span>周五</span></button><button data-day="5" aria-pressed="false">12.5 <span>周六</span></button></nav>
+   <div class="draft-toolbar"><label for="draft">查看</label><select id="draft"><option value="me">我的草案</option><option value="partner">男朋友的草案</option><option value="agreed">双方已定方案</option></select><button id="budgetButton" class="text-button">费用明细</button></div>
+   <div class="day-heading"><h2 id="dayHeading"></h2><p id="daySummary" class="muted"></p></div>
+   <div id="dayAlerts" class="inline-notes"></div>
+   <details id="dayAgenda" class="day-agenda" aria-label="当天具体时间表"></details>
+   <div id="timeline" class="timeline"></div>
+   <button id="dayBudget" class="budget-summary"></button>
+  </section>
+  <section id="financeView" hidden></section>
+  <section id="pendingView" hidden><h2>还没定的项目</h2><p class="muted">各自选好，再比较；选择一致后需要双方分别确认。</p><div id="pendingList"></div><div id="pendingTimes"></div><h2 class="section-gap">出行条件</h2><div id="conditions"></div></section>
+  <section id="togetherView" hidden><h2>我们各自怎么选</h2><p class="muted">直接查看两人的选择，相同会提醒；各自确认后才定案。</p><nav class="day-tabs" aria-label="查看哪天的双方选择"><button data-day="3" aria-pressed="true">12.3 <span>周四</span></button><button data-day="4" aria-pressed="false">12.4 <span>周五</span></button><button data-day="5" aria-pressed="false">12.5 <span>周六</span></button></nav><p id="roleDescription" class="muted"></p><div id="togetherList"></div><div id="togetherTimes"></div><details class="facts"><summary>原始安排与店家许可</summary><ul><li>漾阁民宿：唐家湾镇龙岗街5号。</li><li>12.3 12:00入住；12.5 14:00退房，店家已同意。</li><li>初始建议：12.3 12:20—13:20午饭，13:20—14:30休息；可在时间表修改。</li><li>生日餐初始建议18:30—20:00，可修改；两人目标150—200元。</li><li>小整只芒果千层，动物奶油、正常甜度，含运目标≤200元；民宿已同意代收冷藏。</li><li>午睡初始建议11:30—12:30，可修改；之后赴澳门看展。</li><li>12.5退房后去中大，60或90分钟由你们选。</li><li>两人分别返校，目标21:00前到校。</li></ul></details><details class="facts"><summary>资料与预览说明</summary><p>保留原有公开资料，核查日期2026.11.23。价格、列车和交通等待尚有待核项；“双方选定”只代表计划一致，不代表已预约或出票。</p><p>当前可用：本机选择、比较、双方确认演示、行程联动及保存。实际双手机同步、实时天气、现场媒体、衣柜和试穿尚未接入。</p><button id="exportButton" class="quiet">复制当前方案</button><button id="resetButton" class="text-button danger">清空本机演示选择</button></details></section>
+ </main>
+ <nav class="main-nav" aria-label="主导航"><button data-view="itinerary" aria-current="page">行程</button><button data-view="finance">账本</button><button data-view="pending">待确认 <span id="pendingCount"></span></button><button data-view="together">我们</button></nav>
+</div>
+<dialog id="optionsDialog" class="sheet">
+ <div class="sheet-header"><button data-close="optionsDialog" class="quiet">返回</button><h2 id="optionTitle"></h2></div>
+ <p id="optionHint" class="muted sheet-intro"></p>
+ <div id="optionFilters" class="filters"></div>
+ <div id="optionRows" class="option-list"></div>
+ <div class="sheet-footer"><span id="optionCount" class="muted"></span><button id="compareButton" class="solid" disabled>选两家比较</button></div>
+</dialog>
+<dialog id="detailDialog" class="sheet"><div class="sheet-header"><button data-close="detailDialog" class="quiet">返回</button><h2>地点详情</h2></div><div id="detailContent"></div></dialog>
+<dialog id="compareDialog" class="sheet"><div class="sheet-header"><button data-close="compareDialog" class="quiet">返回</button><h2>两家对照</h2></div><div id="compareContent"></div></dialog>
+<dialog id="budgetDialog" class="sheet"><div class="sheet-header"><button data-close="budgetDialog" class="quiet">返回</button><h2>当日费用</h2></div><div id="budgetContent"></div></dialog>
+<dialog id="timeDialog" class="sheet"><div class="sheet-header"><button data-close="timeDialog" class="quiet">返回</button><h2 id="timeTitle">修改时间</h2></div><div id="timeContent" class="detail-content"></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="planner-viewport-v185.js"></script><script src="data.js"></script><script src="trip.js"></script><script src="choices-data.js"></script><script src="trip-plan.js"></script><script src="place-media.js"></script><script src="planner-finance.js"></script><script src="planner-model.js"></script><script src="planner-recommendations.js"></script><script src="place-updates.js"></script><script src="morning-options.js"></script><script src="trip-extras-v192.js"></script><script src="tea-places-v192.js"></script><script src="planner-domain.js"></script><script src="place-photo-updates.js"></script><script src="photo-additions-v180.js"></script><script src="planner-times.js"></script><script src="planner-journey.js"></script><script src="planner-schedule.js"></script><script src="planner-schedule-ui.js"></script><script src="planner-journey-ui.js"></script><script src="location-coordinates.js"></script><script src="content-additions-v181.js"></script><script src="cake-baxi-v181.js"></script><script src="place-additions-v181.js"></script><script src="platform-sources-v182.js"></script><script src="platform-sources-v183.js"></script><script src="platform-sources-v184.js"></script><script src="platform-sources-v185.js"></script><script src="platform-sources-v187.js"></script><script src="platform-meituan-v187.js"></script><script src="photo-additions-v186.js"></script><script src="photo-yile-v186.js"></script><script src="venue-evidence-v188.js"></script><script src="platform-meituan-v189.js"></script><script src="platform-store-links-v191.js"></script><script src="platform-tea-v193.js"></script><script src="platform-store-links-v194.js"></script><script src="platform-merchant-accounts-v195.js"></script><script src="platform-meituan-v196.js"></script><script src="platform-link-completion-v197.js"></script><script src="platform-nearby-links-v198.js"></script><script src="platform-delivery-links-v199.js"></script><script src="restaurant-options-v200.js"></script><script src="planner-photo-notes.js"></script><script src="planner-location.js"></script><script src="route-references.js"></script><script src="hotel-route-references-v186.js"></script><script src="hotel-route-references-v187.js"></script><script src="hotel-route-references-v200.js"></script><script src="planner-road.js"></script><script src="planner-nearby.js"></script><script src="planner-location-ui.js"></script><script src="planner-phone-data.js"></script><script src="planner-cloud.js"></script><script src="planner-quick.js"></script><script src="planner-progress.js"></script><script src="planner-outdoor-ui.js"></script><script src="weather-snapshot.js"></script><script src="planner-weather.js"></script><script src="planner-time-follow.js"></script><script src="planner-compact-ui.js"></script><script src="planner-taste.js"></script><script src="planner-taste-ui.js"></script><script src="planner-ledger.js"></script><script src="planner-ledger-ui.js"></script><script src="planner-finance-ui.js"></script><script src="planner-journal.js"></script><script src="planner-platforms.js"></script><script src="planner-offers.js"></script><script src="planner-place-photos.js"></script><script src="planner-map-ui.js"></script><script src="planner-home.js"></script><script src="planner-transport.js"></script><script src="planner-viewed.js"></script><script src="planner-compare.js"></script><script src="planner-media.js"></script><script src="planner-extras-ui-v192.js"></script><script src="planner-drink-ui-v192.js"></script><script src="planner-store-entries-v193.js"></script><script src="planner-macau-evening-v193.js"></script><script src="planner-merchant-directory-v197.js"></script><script src="planner-business-v200.js"></script><script src="platform-changji-v201.js"></script><script src="planner-app.js"></script>
+</body></html>

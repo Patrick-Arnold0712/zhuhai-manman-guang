@@ -1,0 +1,122 @@
+/* A quiet, consistent hierarchy. Detailed data stays inside its own panel. */
+.compact-home{--ink:#1e302a;--muted:#66736d;--accent:#2e6851;--line:#e5eae6;--soft:#f0f5f2;background:#f6f8f7;color:var(--ink)}
+.compact-home .app-shell{background:#f6f8f7}
+.compact-home .app-header{padding:12px 20px 11px;background:transparent;border:0}
+.compact-home .app-header h1{font-size:23px;line-height:1.25;letter-spacing:-.6px;color:#183b2d;font-weight:750}
+.compact-home .trip-eyebrow{font-size:10px;line-height:1.4;letter-spacing:.2px;color:#738078;margin:0 0 3px}
+.compact-home .app-header #identityButton{font-size:12px;border:1px solid #e0e9e2;background:#fff;min-height:40px;padding:7px 11px;border-radius:12px;box-shadow:none}
+.compact-home .app-header #identityButton::before{content:''}
+.compact-home main{padding:0 18px 100px}
+.compact-home button{transition:background .15s ease,border-color .15s ease}
+.compact-home button:focus-visible,.compact-home select:focus-visible{outline:3px solid #87b9a2;outline-offset:2px}
+.compact-home .weather-hero{display:block;background:#285d49;border-radius:19px;padding:9px 15px 4px;box-shadow:none}
+.compact-home .weather-hero::before{background:linear-gradient(95deg,#183d30f5 0%,#24503be8 55%,#21493488);z-index:1}
+.compact-home .weather-hero::after{display:none}
+.compact-home .weather-scene{opacity:.65;object-position:center 58%}
+.compact-home .weather-top{min-height:23px}
+.compact-home .weather-eyebrow{font-size:11px;letter-spacing:.5px;color:#d9e9df}
+.compact-home .weather-top select{font-size:10px;min-height:23px;line-height:1.4;background:transparent;border:1px solid #ffffff35;padding:2px 6px;border-radius:8px}
+.compact-home .weather-main{justify-content:flex-start;gap:13px;margin:2px 0 5px;min-height:43px}
+.compact-home .weather-temperature{font-size:38px;letter-spacing:-2px;line-height:1;margin:0!important;font-weight:600}
+.compact-home .weather-conditions{flex:1;min-width:0}
+.compact-home .weather-city{font-size:13px;margin:0 0 3px!important;color:#fff;font-weight:550}
+.compact-home .weather-meta{font-size:10px;margin:0!important;color:#d4e5d8;line-height:1.5;display:block}
+.compact-home .weather-symbol{font-size:32px;padding:0 2px 0 0;filter:none}
+.compact-home .trip-weather{padding:4px 0;line-height:1.4;border:0;border-top:1px solid #ffffff28;border-bottom:1px solid #ffffff18;background:transparent;border-radius:0;gap:8px}
+.compact-home .trip-weather span{font-size:10px}.compact-home .trip-weather strong{font-size:11px}.compact-home .trip-weather small{font-size:10px;margin-left:auto}
+.compact-home .weather-footer{font-size:9px;min-height:25px;line-height:1.4;margin-top:0;gap:9px;color:#d3e4d8}
+.compact-home .weather-footer button{font-size:10px;min-height:25px;min-width:30px;line-height:1.4;padding:0}
+.compact-home .weather-footer button[data-weather-refresh]{font-size:18px}
+.compact-home .location-panel{margin:8px 0 10px;padding:7px 11px 5px;border:1px solid #e3e9e4;border-radius:13px;background:#fff;box-shadow:none}
+.compact-home .location-title{display:inline-flex;max-width:calc(100% - 62px);gap:5px;font-size:11px;line-height:1.5;color:#526e5f}
+.compact-home .location-pill{background:none;padding:0;font-size:10px;font-weight:400;color:#758277}
+.compact-home .location-name{font-size:11px;line-height:1.4;margin:1px 65px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#263f32}
+.compact-home .location-panel>.muted{display:none}
+.compact-home .location-primary-tools{top:11px;right:10px}
+.compact-home .location-primary-tools button{min-height:34px!important;border:0!important;color:#2d6850!important;background:#eff5f1!important;border-radius:9px!important;max-width:65px;padding:5px 7px!important}
+.compact-home .location-primary-tools button:first-child::after{content:'定位 ↗';font-size:11px}
+.compact-home .home-address-toggle{display:flex;align-items:center;gap:5px;font-size:10px;line-height:1.4;padding:3px 0 0;color:#6c7d71}
+.compact-home .home-address-toggle input{width:13px;height:13px}
+.compact-home .location-panel>details>summary{font-size:10px}
+.compact-home .day-tabs{position:sticky;top:0;z-index:4;background:#edf1ee;border-radius:13px;padding:4px;margin:0;border:1px solid #e4eae5}
+.compact-home .day-tabs button{font-size:15px;min-height:40px;border-radius:9px;color:#66766c}
+.compact-home .day-tabs button[aria-pressed=true]{background:#fff;color:#24573f;box-shadow:0 2px 5px #123e1f10}
+.compact-home .day-tabs button[aria-pressed=true] span{color:#687e6e}
+.compact-home .day-tabs span{font-size:10px;margin-left:3px}
+.compact-home .draft-toolbar{padding:6px 1px;gap:6px;min-height:37px;align-items:center;border-bottom:1px solid #e4ebe5}
+.compact-home .draft-toolbar select{font-size:11px;border:0;background:transparent;min-height:28px;max-width:150px;padding:2px 16px 2px 2px}
+.compact-home .draft-toolbar>label{font-size:10px}
+.compact-home .draft-toolbar button{margin-left:auto;font-size:11px;color:#527160;min-height:30px}
+.compact-home .day-heading{display:none}
+.compact-home .compact-list-heading{padding:10px 1px 8px;align-items:center}
+.compact-home .compact-list-heading h2{font-size:16px;line-height:1.3;font-weight:700;margin:0;color:#203e2f;letter-spacing:-.3px}
+.compact-count{font-size:10px;color:#728176;margin:3px 0 0!important;line-height:1.5}
+.compact-count span{padding:0 5px;color:#b3c0b5}
+.compact-home .compact-list-heading button{min-height:37px;font-size:11px;background:#e8f1eb;padding:6px 10px;border-radius:9px;color:#35644d}
+.compact-home .compact-list{border:1px solid #e4ebe6;border-radius:16px;padding:0 13px;box-shadow:none}
+.compact-home .compact-stop{grid-template-columns:42px 48px minmax(0,1fr) 9px;gap:10px;min-height:82px;padding:13px 0;background:transparent;border-bottom:1px solid #edf1ed}
+.compact-home .compact-stop:last-child{border-bottom:0}
+.compact-home .compact-stop:hover{background:#f7faf8}
+.compact-home .compact-stop.is-done{background:#f0f7f2}
+.compact-home .compact-time{padding-top:1px;align-self:center}
+.compact-home .compact-time b{font-size:12px;color:#3a5947}.compact-home .compact-time small{font-size:10px;color:#829085}
+.compact-home .compact-time i{display:none}
+.compact-home .compact-photo{width:48px;height:52px;border-radius:11px;background:#f1f5f1}
+.compact-home .compact-symbol{font-size:23px;background:#eef3ee}
+.compact-home .compact-category{font-size:10px;line-height:1.5;color:#758579}
+.compact-home .compact-stop-text{gap:2px}
+.compact-home .compact-stop-text strong{font-size:13px;font-weight:650;line-height:1.55;color:#223c2c}
+.compact-facts{display:flex;align-items:center;gap:6px;min-width:0;line-height:1.5;overflow:hidden}
+.compact-home .compact-cost{font-size:10px;color:#8b6b40;flex:0 1 auto}
+.compact-home .compact-road{font-size:10px;color:#7b887e;flex:0 0 auto}
+.compact-home .compact-chevron{font-size:17px;color:#a4b4a8}
+.compact-home .main-nav{max-width:410px;border-radius:16px;padding:5px;bottom:8px;box-shadow:0 4px 18px #264b3710;border-color:#e0e8e1}
+.compact-home .main-nav button{min-height:45px;font-size:12px;border-radius:11px;color:#6c7a70}
+.compact-home .main-nav button[aria-current=page]{background:#eef5ef;color:#28533a}
+.compact-home .budget-summary{background:#edf3ee;border-radius:13px;color:#5d7464;margin-top:12px;box-shadow:none}
+.compact-home .budget-summary strong{font-size:14px}.compact-home .budget-summary small{font-size:10px;line-height:1.6}
+/* In a stop, four fixed places for information replace a wall of equal buttons. */
+.compact-item-dialog{background:#fff;max-height:91dvh;border-radius:22px 22px 0 0;border:1px solid #e1e9e3;overflow:auto}
+.compact-item-dialog .sheet-header{background:#fff;padding:9px 18px 8px;border-bottom:0}
+.compact-item-dialog .sheet-header h2{font-size:18px;color:#1e3c2d}
+.compact-item-dialog .sheet-header button{min-height:38px;background:#f0f4f0;border:0;border-radius:10px;color:#556c5b}
+.compact-item-content{padding:0 18px 22px}
+.compact-detail-time{font-size:12px;color:#6b7e70;margin:0;padding:2px 0 13px}.compact-detail-time span{padding:0 7px;color:#b5c2b7}
+.compact-detail-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:#f0f4f1;padding:4px;border-radius:11px;margin:0 0 17px}
+.compact-detail-tabs button{min-height:38px;border:0;background:transparent;padding:5px 1px;font-size:11px;color:#6c7e70;border-radius:8px;white-space:nowrap}
+.compact-detail-tabs button[aria-selected=true]{color:#2b6247;background:#fff;font-weight:650;box-shadow:0 2px 5px #234b2810}
+[data-compact-panel][hidden]{display:none!important}
+.compact-item-content .row-main{border:0;background:transparent;padding:0;box-shadow:none;border-radius:0;display:flow-root}
+.compact-item-content .row-photo{float:left;width:88px;height:94px;margin:0 14px 10px 0;border-radius:13px;object-fit:cover}
+.compact-item-content .row-place{font-size:17px;line-height:1.5;font-weight:700;margin:0 0 6px;color:#244330}
+.compact-item-content .option-price{font-size:12px;color:#8b693e;line-height:1.7;margin:4px 0}
+.compact-item-content .row-note{clear:both;font-size:13px;color:#5f7163;line-height:1.8;background:#f6f8f5;padding:12px;border-radius:11px;margin:14px 0}
+.compact-item-content .time-state{font-size:10px;color:#8b9b8d}
+.compact-item-content .row-main>button[data-recommended-detail]{font-size:11px;min-height:36px;background:transparent;border:0;color:#416d51;padding:0}
+.compact-item-content .row-tools{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
+.compact-item-content .row-tools button{font-size:12px;min-height:44px;padding:9px 7px;border-radius:10px;border:1px solid #dce6dd}
+.compact-item-content .row-tools button.solid{background:#2e6650;color:#fff;border-color:#2e6650}
+.compact-item-content .stop-more{border-top:1px solid #e7eee7;margin-top:12px;padding-top:2px}
+.compact-item-content .stop-more>summary{font-size:12px;min-height:44px;color:#486951}
+.compact-item-content .stop-transport,.compact-item-content .secondary-actions{border:0;margin:0}
+.compact-item-content .stop-transport>summary,.compact-item-content .secondary-actions>summary{display:none}
+.compact-item-content .journey-leg,.compact-item-content .current-origin-route{margin:0 0 12px;padding:13px;border:1px solid #e1e9e0;background:#f8faf7;border-radius:12px}
+.compact-item-content .outdoor-actions{display:grid;grid-template-columns:1fr;gap:9px;margin:0}
+.compact-item-content .outdoor-actions button{font-size:13px;min-height:46px;border-radius:11px}
+.compact-item-content .checkin-pair{font-size:12px;padding:12px 0;color:#6b7f6d;line-height:1.7}
+.compact-item-content [data-compact-panel=time]>button{display:block;width:100%;text-align:left;min-height:46px;border:1px solid #e0e9df;background:#f8faf7;border-radius:11px;margin:0 0 10px;font-size:13px;padding:10px 13px}
+.compact-home.outdoor-mode .compact-cost,.compact-home.outdoor-mode .compact-road,.compact-home.outdoor-mode .compact-category{color:#333;font-size:12px}
+.compact-home.outdoor-mode .compact-stop-text strong{color:#111;font-size:16px}
+.compact-home.outdoor-mode .weather-footer{font-size:11px}
+.compact-home.outdoor-mode .compact-stop{min-height:100px}
+@media(prefers-reduced-motion:reduce){.compact-home button{transition:none}}
+.taste-lead{color:#667a6b;font-size:13px;line-height:1.7;margin-bottom:20px}
+.taste-dialog h3{font-size:15px;margin:18px 0 10px;color:#2c4e38}.taste-dialog h3 small{font-size:11px;color:#879587;margin-left:6px;font-weight:400}
+.taste-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.taste-chips button{min-height:44px;font-size:13px;border:1px solid #dfe8df;border-radius:11px;background:#fff;color:#526956;text-align:center;padding:9px 5px}
+.taste-chips button[aria-pressed=true]{border-color:#57856b;background:#edf5ee;color:#285a3c;font-weight:600;box-shadow:inset 0 0 0 1px #57856b}
+.taste-partner{padding:12px 14px;background:#f3f7f1;border-radius:12px;margin:20px 0 12px;font-size:12px;color:#5f7663}.taste-partner p{margin-top:5px}
+.taste-submit,.taste-skip{display:block;width:100%;min-height:46px;border-radius:11px;margin:10px 0;font-size:14px}.taste-skip{background:#fff;border:1px solid #dfe8df;color:#59715e}
+.meal-preference-bar{width:100%;display:flex;align-items:center;gap:12px;padding:12px;background:#f0f6f0;border-radius:12px;margin-bottom:4px}.meal-preference-bar>div{flex:1;min-width:0}.meal-preference-bar b{font-size:12px;color:#386347}.meal-preference-bar p{font-size:11px;color:#6c7f70;margin:4px 0 0;line-height:1.6}.meal-preference-bar button{font-size:12px;min-height:39px;border-radius:9px;border:1px solid #d6e4d6;background:#fff}
+.compact-home .location-heading-button{font-size:11px;font-weight:650;background:transparent;border:0;padding:0;min-height:23px;color:#3e6b4e;text-align:left;text-decoration:underline;text-decoration-color:#d5e2d7;text-underline-offset:3px}
+.taste-chips{grid-template-columns:repeat(3,minmax(0,1fr))}.taste-chips button{font-size:12px;padding:8px 3px}
+.follow-intro{font-size:16px;color:#36583f;margin-bottom:8px}.follow-changes{margin:15px 0;border:1px solid #e2eae1;border-radius:13px;overflow:hidden}.follow-changes article{padding:12px 14px;border-bottom:1px solid #e8eee6;font-size:13px}.follow-changes article:last-child{border:0}.follow-changes article p{font-size:12px;color:#718276;margin-top:6px}.follow-changes strong{color:#2f6745}.follow-changes del{color:#89988b;text-decoration-color:#bdc9bc}.follow-buttons{display:grid;gap:8px;margin-top:18px}.follow-buttons button{min-height:46px;font-size:14px;border-radius:11px}
